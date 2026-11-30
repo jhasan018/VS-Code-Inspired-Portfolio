@@ -1,11 +1,25 @@
 import { cache } from "react";
+import { cookies } from "next/headers";
 import { createAnonClient } from "@/lib/supabase/server";
+import {
+  FRONTEND_THEMES,
+  THEME_COOKIE_NAME,
+  THEME_OPTIONS,
+  isValidTheme,
+  type FrontendTheme,
+  type ThemeMeta,
+} from "./theme-config";
 
-export type FrontendTheme = "vscode" | "dimension" | "lume" | "solace";
+export {
+  FRONTEND_THEMES,
+  THEME_COOKIE_NAME,
+  THEME_OPTIONS,
+  isValidTheme,
+  type FrontendTheme,
+  type ThemeMeta,
+};
 
-export const FRONTEND_THEMES: FrontendTheme[] = ["vscode", "dimension", "lume", "solace"];
-
-export const getActiveTheme = cache(async (): Promise<FrontendTheme> => {
+export const getDefaultSiteTheme = cache(async (): Promise<FrontendTheme> => {
   const supabase = createAnonClient();
   const { data } = await supabase
     .from("site_settings")
@@ -13,11 +27,19 @@ export const getActiveTheme = cache(async (): Promise<FrontendTheme> => {
     .eq("key", "frontend_theme")
     .maybeSingle();
 
-  return data?.value === "dimension"
-    ? "dimension"
-    : data?.value === "lume"
-      ? "lume"
-      : data?.value === "solace"
-        ? "solace"
-        : "vscode";
+  return isValidTheme(data?.value) ? data.value : "vscode";
+});
+
+export const getActiveTheme = cache(async (): Promise<FrontendTheme> => {
+  try {
+    const cookieStore = await cookies();
+    const override = cookieStore.get(THEME_COOKIE_NAME)?.value;
+    if (isValidTheme(override)) {
+      return override;
+    }
+  } catch {
+    // Fallback when cookies() is called outside a request context (e.g. build time)
+  }
+
+  return getDefaultSiteTheme();
 });

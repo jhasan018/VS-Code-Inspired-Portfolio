@@ -9,6 +9,7 @@ import { getActiveTheme } from "@/lib/theme";
 import DimensionArticle from "@/themes/dimension/DimensionArticle";
 import LumeArticle from "@/themes/lume/LumeArticle";
 import SolaceArticle from "@/themes/solace/SolaceArticle";
+import CrewArticle from "@/themes/crew/CrewArticle";
 import Image from "next/image";
 import BlogContent from "@/components/ui/BlogContent";
 import LinkedInProfileBadge from "@/components/ui/LinkedInProfileBadge";
@@ -92,6 +93,12 @@ export default async function BlogDetailPage({ params }: Props) {
     return <>
       {blog.schema_data && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(blog.schema_data).replace(/</g, "\\u003c") }} />}
       <SolaceArticle blog={blog} />
+    </>;
+  }
+  if (theme === "crew") {
+    return <>
+      {blog.schema_data && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(blog.schema_data).replace(/</g, "\\u003c") }} />}
+      <CrewArticle blog={blog} />
     </>;
   }
 

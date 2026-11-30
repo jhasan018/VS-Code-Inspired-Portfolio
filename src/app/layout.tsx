@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
+import { Archivo, Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Toaster } from "react-hot-toast";
 import { Analytics } from "@vercel/analytics/react";
 import Script from "next/script";
+
+const crewDisplay = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-display", display: "swap" });
+const crewSans = Geist({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
+const crewMono = Geist_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://devjahid.vercel.app"),
@@ -50,7 +55,7 @@ import { getActiveTheme } from "@/lib/theme";
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const frontendTheme = await getActiveTheme();
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={`${crewDisplay.variable} ${crewSans.variable} ${crewMono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{
           __html: `

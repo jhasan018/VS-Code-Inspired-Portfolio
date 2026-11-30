@@ -3,6 +3,7 @@ import HomeClient from "@/components/pages/HomeClient";
 import { Home as DimensionHome } from "@/themes/dimension/DimensionPages";
 import { Home as LumeHome } from "@/themes/lume/LumePages";
 import { Home as SolaceHome } from "@/themes/solace/SolacePages";
+import { Home as CrewHome } from "@/themes/crew/CrewPages";
 import { getActiveTheme } from "@/lib/theme";
 import { Metadata } from "next";
 import { getMetadata, getPageSchema } from "@/lib/seo";
@@ -70,7 +71,7 @@ export default async function HomePage() {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }}
         />
       )}
-      {theme === "dimension" ? <DimensionHome profile={profile} about={about} skills={skills ?? []} projects={projects ?? []} blogs={blogs ?? []} /> : theme === "lume" ? <LumeHome profile={profile} about={about} skills={skills ?? []} projects={projects ?? []} blogs={blogs ?? []} /> : theme === "solace" ? <SolaceHome profile={profile} about={about} skills={skills ?? []} projects={projects ?? []} blogs={blogs ?? []} /> : <HomeClient profile={profile} about={about} />}
+      {theme === "dimension" ? <DimensionHome profile={profile} about={about} skills={skills ?? []} projects={projects ?? []} blogs={blogs ?? []} /> : theme === "lume" ? <LumeHome profile={profile} about={about} skills={skills ?? []} projects={projects ?? []} blogs={blogs ?? []} /> : theme === "solace" ? <SolaceHome profile={profile} about={about} skills={skills ?? []} projects={projects ?? []} blogs={blogs ?? []} /> : theme === "crew" ? <CrewHome profile={profile} about={about} skills={skills ?? []} projects={projects ?? []} blogs={blogs ?? []} /> : <HomeClient profile={profile} about={about} />}
     </>
   );
 }

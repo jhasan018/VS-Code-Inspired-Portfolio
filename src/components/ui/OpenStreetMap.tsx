@@ -12,7 +12,7 @@ const LeafletMap = dynamic(() => import("./LeafletMap"), {
   ),
 });
 
-type MapTheme = "vscode" | "dimension" | "lume" | "solace";
+type MapTheme = "vscode" | "dimension" | "lume" | "solace" | "crew";
 
 const mapUrl =
   "https://www.openstreetmap.org/?mlat=23.81793&mlon=90.37214#map=16/23.81793/90.37214";
@@ -52,6 +52,14 @@ const themes: Record<
     copy: "text-[var(--sol-muted)]",
     frame: "border-[var(--sol-line)]",
     link: "text-[var(--sol-accent-deep)] focus-visible:outline-[var(--sol-accent)]",
+  },
+  crew: {
+    section: "mt-12 overflow-hidden border border-white/15 bg-[#0b0b0b]",
+    eyebrow: "text-[#8b8b88]",
+    title: "text-[#f4f4f2]",
+    copy: "text-[#8b8b88]",
+    frame: "border-white/15",
+    link: "text-[#f4f4f2] focus-visible:outline-white",
   },
 };
 
